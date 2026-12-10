@@ -2,7 +2,11 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1f6b63">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="소통 노트">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>기억의 문 · 소통 노트 (로그인 없이)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -162,6 +166,55 @@ textarea{min-height:84px; resize:vertical}
 .lgroup summary .cnt{color:var(--accent); font-size:14px; margin-left:6px}
 .lgroup .chips{padding-bottom:12px}
 .lgroup .chip[aria-pressed="false"],.chips .chip:not([aria-pressed]){color:var(--ink)}
+/* mobile comfort */
+button,a,summary,input,textarea,select{touch-action:manipulation}
+@media (max-width:420px){ .wrap{padding:8px 12px 32px} header h1{font-size:16px} .status #status-text{display:none} .card{padding:18px 14px 16px; border-radius:20px} .who svg{width:104px; height:104px} .who h2{font-size:24px} }
+body.has-bar .wrap{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+.actbar{position:fixed; left:0; right:0; bottom:0; z-index:15; background:var(--surface); border-top:1px solid var(--line); padding:10px 12px calc(10px + env(safe-area-inset-bottom)); box-shadow:0 -4px 14px rgba(0,0,0,.06)}
+.actbar[hidden]{display:none}
+.actbar .in{max-width:560px; margin:0 auto; display:grid; grid-template-columns:1.25fr 1fr; gap:10px}
+.actbar .big-btn{margin:0; padding:15px 8px; font-size:19px}
+.aac-btn{display:flex; align-items:center; justify-content:center; gap:8px; border:2px solid #c96a1b; background:#fff4e8; color:#8a4410; border-radius:16px; padding:12px 8px; font-size:18px; font-weight:800}
+.aac-btn svg{width:28px; height:28px; flex:none}
+@media (prefers-color-scheme: dark){ .aac-btn{background:#3a2a1c; color:#ffc58f; border-color:#d98a45} }
+.topic-btn{display:flex; align-items:center; gap:10px; width:100%; border:2px dashed var(--accent); background:var(--surface); color:var(--accent); border-radius:14px; padding:10px 14px; font-size:17px; font-weight:700; text-align:left}
+.topic-btn svg{width:34px; height:34px; flex:none}
+.card-links{display:flex; justify-content:center; flex-wrap:wrap; margin-top:6px}
+.toast{bottom:calc(24px + env(safe-area-inset-bottom))}
+body.has-bar .toast{bottom:calc(96px + env(safe-area-inset-bottom))}
+.sheet .box{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+.sheet .box > .row:last-child{position:sticky; bottom:calc(-16px - env(safe-area-inset-bottom)); background:var(--surface); padding:12px 0 14px; margin-bottom:-6px; border-top:1px solid var(--line); z-index:2}
+details.foot{font-size:13px; color:var(--muted); margin-top:18px}
+details.foot summary{cursor:pointer; text-align:center; padding:6px}
+details.foot p{margin:6px 0 0; text-align:center}
+/* v3 */
+.pick img.ph,.pic-text img.ph,.quick img.ph{object-fit:cover; border-radius:12px; display:block}
+.board .pick img.ph{width:min(22vw,120px); height:min(22vw,120px)}
+.picks .pick img.ph{width:min(30vw,200px); height:min(30vw,200px)}
+.pic-text img.ph{height:clamp(80px,22vh,220px); width:clamp(80px,22vh,220px)}
+.quick img.ph{width:28px; height:28px; border-radius:6px}
+.board.n4,.board.n6{grid-template-columns:repeat(2,minmax(0,1fr)); max-width:620px}
+.board.n4 .pick,.board.n6 .pick{font-size:clamp(20px,5vw,34px); padding:12px}
+.board.n4 .pick svg,.board.n6 .pick svg{width:min(30vw,160px)}
+.board.n4 .pick img.ph,.board.n6 .pick img.ph{width:min(30vw,160px); height:min(30vw,160px)}
+@media (min-width:760px){ .board.n9{grid-template-columns:repeat(3,minmax(0,1fr)); max-width:800px} }
+.bset{display:grid; gap:8px}
+.bset .sizes{display:flex; gap:6px; flex-wrap:wrap; align-items:center}
+.bset .sizes button,.bset .items button,.bset .phrow button{border:2px solid #999999; background:transparent; color:inherit; border-radius:10px; padding:6px 10px; font-size:15px}
+.bset .sizes button[aria-pressed="true"],.bset .items button[aria-pressed="true"]{background:#1f6b63; border-color:#1f6b63; color:#ffffff}
+.bset .items{display:flex; flex-wrap:wrap; gap:6px}
+.bset .phrow{display:flex; gap:6px; flex-wrap:wrap; align-items:center}
+.bset select{font-size:16px; padding:7px; border:2px solid #999999; border-radius:10px; background:transparent; color:inherit}
+.bset .who2{font-size:14px; opacity:.8}
+.show .top #show-say[aria-pressed="false"]{opacity:.65; text-decoration:line-through}
+.similar-btn{display:flex; align-items:center; gap:8px; width:100%; margin-top:10px; border:2px dashed var(--accent); background:var(--accent-soft); color:var(--ink); border-radius:14px; padding:10px 12px; font-size:16px; font-weight:700; text-align:left}
+.similar-btn[hidden]{display:none}
+.similar-btn svg{width:30px; height:30px; flex:none}
+.stats{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:8px}
+.stat{background:var(--bg); border-radius:12px; padding:10px 12px}
+.stat b{display:block; font-size:24px}
+.stat span{font-size:13px; color:var(--muted)}
+.share-pre{white-space:pre-wrap; background:var(--bg); border-radius:12px; padding:12px; font-size:15px}
 /* guide */
 .sit{border:1px solid var(--line); border-radius:16px; padding:14px; margin-top:12px}
 .sit .desc{color:var(--muted); font-size:15px}
@@ -173,13 +226,37 @@ details{margin-top:10px; font-size:14px; color:var(--muted)}
 .show{position:fixed; inset:0; background:#ffffff; color:#111111; z-index:30; display:flex; flex-direction:column}
 .show[hidden]{display:none}
 .show.dark{background:#000000; color:#ffffff}
-.show .top{display:flex; gap:6px; padding:8px 10px; border-bottom:1px solid #dddddd; flex-wrap:wrap; align-items:center}
+.show .top{display:flex; gap:6px; padding:calc(8px + env(safe-area-inset-top)) 10px 8px; border-bottom:1px solid #dddddd; align-items:center}
+.show .top .tool{white-space:nowrap; flex:none}
+.show .top .ttl{font-size:16px; font-weight:800; margin-right:4px; white-space:nowrap}
+.show .modes{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); border-top:2px solid #dddddd; background:inherit; padding-bottom:env(safe-area-inset-bottom)}
+.show.dark .modes{border-top-color:#444444}
+.show .modes .tab{border:0; border-radius:0; display:flex; flex-direction:column; align-items:center; gap:2px; padding:7px 2px 8px; font-size:13px; font-weight:700; background:transparent; color:inherit}
+.show .modes .tab svg{width:30px; height:30px}
+.show .modes .tab[aria-selected="true"]{background:#1f6b63; color:#ffffff}
+.show .modes .tab[aria-selected="true"] svg .ink{stroke:#ffffff; fill:#ffffff}
+/* 위(도구)·가운데(어르신 화면)·아래(보여 주는 방식) 확실히 나누기 */
+.show .top{background:#1d2a2a; color:#ffffff; border-bottom:3px solid #f0a030; gap:6px; padding-left:10px; padding-right:8px; box-shadow:0 2px 6px rgba(0,0,0,.25); z-index:2}
+.show .top .ttl{color:#ffffff}
+.show .top .tool{border:2px solid rgba(255,255,255,.75); color:#ffffff; background:transparent; padding:8px 10px}
+@media (max-width:400px){ .show .top .ttl{font-size:14px} .show .top .tool{padding:7px 8px; font-size:14px} .show .top #show-close{padding:7px 12px} }
+.show .top .tool[aria-pressed="true"]{background:#ffffff; color:#1d2a2a}
+@media (max-width:400px){ .show .top .ttl{display:none} }
+.show .top #show-close{background:#d32f2f; border-color:#d32f2f; color:#ffffff; font-size:17px; font-weight:800; padding:8px 16px; box-shadow:0 0 0 2px #ffffff inset}
+.show .edit{background:#f3f5f4; border-top:1px solid #d5dbd8}
+.show.dark .edit{background:#151a19; border-top-color:#333333}
+.show .modes{background:#e3f0ee; border-top:3px solid #1f6b63; box-shadow:0 -2px 6px rgba(0,0,0,.12); z-index:2}
+.show.dark .modes{background:#10201e; border-top-color:#6cc2b6}
+.show .modes .tab{color:#1d2a2a}
+.show.dark .modes .tab{color:#e6eeec}
+.show .modes .tab[aria-selected="true"]{background:#1f6b63; color:#ffffff; box-shadow:inset 0 4px 0 #f0a030}
+.show details.tip{font-size:14px; opacity:.85}
+.show details.tip summary{cursor:pointer}
 .show.dark .top{border-bottom-color:#444444}
 .show .top .sp{flex:1}
 @media (max-width:640px){
-  .show .top [role=tablist]{flex-wrap:nowrap !important; overflow-x:auto; width:100%; padding-bottom:2px}
-  .show .tab{flex:none; font-size:15px; padding:6px 10px}
-  .show .tool{font-size:14px; padding:5px 9px}
+  .show .tool{font-size:14px; padding:6px 9px}
+  .show .edit{max-height:34vh}
 }
 .show .tab,.show .tool{border:2px solid currentColor; background:transparent; color:inherit; border-radius:12px; padding:7px 12px; font-size:16px; font-weight:700}
 .show .tab[aria-selected="true"]{background:#1f6b63; border-color:#1f6b63; color:#ffffff}
@@ -241,7 +318,7 @@ details{margin-top:10px; font-size:14px; color:var(--muted)}
     <button type="button" id="next" aria-label="다음 어르신">▶</button>
   </div>
   <main id="main"></main>
-  <p class="foot">로그인 없이 쓰는 버전이에요. 기록은 <b>이 기기의 이 브라우저에만</b> 저장되고 어디로도 보내지지 않아요. 기기를 바꾸거나 다른 사람에게 넘길 때는 아래 백업 파일을 써요.<br>말과 행동, 소통 방법을 나누는 보조 노트예요. 공식 돌봄 기록을 대신하지 않아요. 어르신은 별칭으로만 적어요.</p>
+  <details class="foot"><summary>기록은 어디에 저장되나요? · 이 앱에 대해</summary><p>로그인 없이 쓰는 버전이에요. 기록은 <b>이 기기의 이 브라우저에만</b> 저장되고 어디로도 보내지지 않아요. 기기를 바꾸거나 다른 사람에게 넘길 때는 아래 백업 파일을 써요.</p><p>말과 행동, 소통 방법을 나누는 보조 노트예요. 공식 돌봄 기록을 대신하지 않아요. 어르신은 별칭으로만 적어요.</p></details>
   <div class="center" id="backup-row"><button type="button" class="linkish" id="bk-save">백업 파일 저장</button><button type="button" class="linkish" id="bk-load">백업 불러오기</button><input type="file" id="bk-file" accept=".json,application/json" hidden></div>
 </div>
 
@@ -250,6 +327,7 @@ details{margin-top:10px; font-size:14px; color:var(--muted)}
   <div class="box">
     <h3 id="rec-title">오늘 어땠나요?</h3>
     <p class="hint" id="rec-who"></p>
+    <button type="button" class="similar-btn" id="rec-similar" hidden></button>
     <span class="lbl">어르신 기분</span>
     <div class="moods" role="group" aria-label="어르신 기분">
       <button type="button" class="mood" data-mood="good" aria-pressed="false"></button>
@@ -345,6 +423,17 @@ details{margin-top:10px; font-size:14px; color:var(--muted)}
   </div>
 </div>
 
+<!-- 카드 공유 -->
+<div class="sheet" id="share" hidden role="dialog" aria-modal="true" aria-labelledby="sh-title">
+  <div class="box">
+    <h3 id="sh-title">카드 한 장 공유하기</h3>
+    <p class="hint">다음 봉사자에게 카톡 등으로 보내요. 별칭만 들어가요.</p>
+    <div class="share-pre" id="sh-text" style="margin-top:10px"></div>
+    <div class="msg" id="sh-msg"></div>
+    <div class="row"><button type="button" class="btn ghost" id="sh-close">닫기</button><span class="grow"></span><button type="button" class="btn ghost" id="sh-copy">글 복사</button><button type="button" class="btn" id="sh-send">보내기</button></div>
+  </div>
+</div>
+
 <!-- 주제 뽑기 -->
 <div class="sheet" id="topic" hidden role="dialog" aria-modal="true" aria-labelledby="tp-title">
   <div class="box">
@@ -388,22 +477,25 @@ details{margin-top:10px; font-size:14px; color:var(--muted)}
 <!-- 보여 드리기 -->
 <div class="show" id="show" hidden role="dialog" aria-modal="true" aria-label="어르신께 보여 드리기">
   <div class="top">
-    <div role="tablist" aria-label="보여 드리는 방식" style="display:flex; gap:6px; flex-wrap:wrap">
-      <button type="button" class="tab" role="tab" data-smode="text" aria-selected="false">큰 글씨</button>
-      <button type="button" class="tab" role="tab" data-smode="choice" aria-selected="false">둘 중 고르기</button>
-      <button type="button" class="tab" role="tab" data-smode="yn" aria-selected="true">예 / 아니오</button>
-      <button type="button" class="tab" role="tab" data-smode="mood" aria-selected="false">오늘 기분</button>
-      <button type="button" class="tab" role="tab" data-smode="board" aria-selected="false">그림판</button>
-    </div>
+    <span class="ttl">보여 드리기</span>
     <span class="sp"></span>
-    <button type="button" class="tool" id="show-dark">흰/검은 바탕</button>
-    <button type="button" class="tool" id="show-hide">입력창 숨기기</button>
-    <button type="button" class="tool" id="show-close">닫기</button>
+    <button type="button" class="tool" id="show-say" aria-pressed="true" title="누르면 소리로 읽어 주기" hidden>소리</button>
+    <button type="button" class="tool" id="show-dark" title="흰/검은 바탕 바꾸기">바탕</button>
+    <button type="button" class="tool" id="show-hide">입력 숨기기</button>
+    <button type="button" class="tool" id="show-close">닫기 ✕</button>
   </div>
   <div class="stage" id="show-stage"></div>
   <div class="edit" id="show-edit"></div>
+  <nav class="modes" role="tablist" aria-label="보여 드리는 방식">
+    <button type="button" class="tab" role="tab" data-smode="text" aria-selected="false"><svg viewBox="0 0 40 40" aria-hidden="true"><text class="ink" x="20" y="29" text-anchor="middle" font-size="26" font-weight="800" fill="currentColor" stroke="none">가</text></svg>큰 글씨</button>
+    <button type="button" class="tab" role="tab" data-smode="choice" aria-selected="false"><svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3"><rect class="ink" x="4" y="9" width="14" height="22" rx="3" fill="none"/><rect class="ink" x="22" y="9" width="14" height="22" rx="3" fill="none"/></svg>둘 중</button>
+    <button type="button" class="tab" role="tab" data-smode="yn" aria-selected="true"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="12" cy="20" r="7" fill="none" stroke="#1d5fb8" stroke-width="4"/><path d="M24 13 L36 27 M36 13 L24 27" stroke="#c62828" stroke-width="4" stroke-linecap="round"/></svg>예·아니오</button>
+    <button type="button" class="tab" role="tab" data-smode="mood" aria-selected="false"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15" fill="#ffd54f" stroke="#5a3b00" stroke-width="2"/><circle cx="15" cy="17" r="2" fill="#5a3b00"/><circle cx="25" cy="17" r="2" fill="#5a3b00"/><path d="M13 23 Q20 30 27 23" fill="none" stroke="#5a3b00" stroke-width="2.5" stroke-linecap="round"/></svg>기분</button>
+    <button type="button" class="tab" role="tab" data-smode="board" aria-selected="false"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="4" width="9" height="9" rx="2" fill="#7cc3ef"/><rect x="15.5" y="4" width="9" height="9" rx="2" fill="#ffd54f"/><rect x="27" y="4" width="9" height="9" rx="2" fill="#c8553d"/><rect x="4" y="15.5" width="9" height="9" rx="2" fill="#6aa36f"/><rect x="15.5" y="15.5" width="9" height="9" rx="2" fill="#e8505b"/><rect x="27" y="15.5" width="9" height="9" rx="2" fill="#6f9fd8"/><rect x="4" y="27" width="9" height="9" rx="2" fill="#f3cfa6"/><rect x="15.5" y="27" width="9" height="9" rx="2" fill="#9a6a45"/><rect x="27" y="27" width="9" height="9" rx="2" fill="#7a5cc7"/></svg>그림판</button>
+  </nav>
 </div>
 
+<div class="actbar" id="actbar" hidden><div class="in"><button type="button" class="big-btn" id="bar-rec">오늘 어땠나요?</button><button type="button" class="aac-btn" data-open-show><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="3" width="10" height="10" rx="2" fill="#7cc3ef"/><rect x="15" y="3" width="10" height="10" rx="2" fill="#ffd54f"/><rect x="27" y="3" width="10" height="10" rx="2" fill="#c8553d"/><rect x="3" y="15" width="10" height="10" rx="2" fill="#6aa36f"/><rect x="15" y="15" width="10" height="10" rx="2" fill="#e8505b"/><rect x="27" y="15" width="10" height="10" rx="2" fill="#6f9fd8"/><rect x="3" y="27" width="10" height="10" rx="2" fill="#f3cfa6"/><rect x="15" y="27" width="10" height="10" rx="2" fill="#9a6a45"/><rect x="27" y="27" width="10" height="10" rx="2" fill="#7a5cc7"/></svg>보여 드리기</button></div></div>
 <div class="toast" id="toast" hidden role="status"></div>
 
 <script>
@@ -505,13 +597,13 @@ details{margin-top:10px; font-size:14px; color:var(--muted)}
   var view="list";
   function readHash(){ var h=(location.hash||"").replace(/^#/,""); if(h.indexOf("e/")===0){ view="card"; current=decodeURIComponent(h.slice(2)); } else view="list"; }
   readHash();
-  window.addEventListener("hashchange", function(){ readHash(); ["rec","edit","guide","more","hist","tx","topic"].forEach(function(id){ if(!$(id).hidden) closeSheet(id); }); if(!$("show").hidden) closeShow(); renderHome(); window.scrollTo(0,0); });
+  window.addEventListener("hashchange", function(){ readHash(); ["rec","edit","guide","more","hist","tx","topic","share"].forEach(function(id){ if(!$(id).hidden) closeSheet(id); }); if(!$("show").hidden) closeShow(); renderHome(); window.scrollTo(0,0); });
   function openCard(id){ if(location.hash==="#e/"+encodeURIComponent(id)){ readHash(); renderHome(); } else location.hash="e/"+encodeURIComponent(id); }
   function toList(){ if(location.hash && location.hash!=="#") location.hash=""; else { view="list"; renderHome(); } }
   $("back-btn").addEventListener("click", toList);
   function renderList(){
     var m=$("main"), n=elders.length, t=today();
-    $("pager").hidden=true; $("back-row").hidden=true;
+    $("pager").hidden=true; $("back-row").hidden=true; $("actbar").hidden=true; document.body.classList.remove("has-bar");
     var h='<div class="list-head"><h2>어르신 고르기</h2><span>'+(n?n+'분':'')+'</span></div><div class="tiles">';
     h+=elders.map(function(e){ var d=e.data, last=(d.recent||[])[0], done=last && last.date===t;
       return '<button type="button" class="tile" data-elder="'+esc(e.id)+'">'+(done?'<span class="done">오늘 기록</span>':'')+portrait(d.face||"g1").replace('<svg ','<svg class="face" ')+'<span class="nm">'+esc(d.alias)+'</span>'+
@@ -519,7 +611,7 @@ details{margin-top:10px; font-size:14px; color:var(--muted)}
     if(canWrite) h+='<button type="button" class="tile add" id="add-tile"><span class="plus" aria-hidden="true">+</span><span class="nm">어르신 추가</span></button>';
     h+='</div>';
     if(!n) h+='<p class="none center" style="margin-top:14px">'+(canWrite?'처음이라면 "어르신 추가"를 눌러 주세요. 별칭과 잘 통하는 말 하나면 충분해요.':'이 브라우저에서는 저장할 수 없어요.')+'</p>';
-    h+='<button type="button" class="sub-btn" data-open-show style="width:100%; margin-top:16px">보여 드리기</button><div class="center" style="margin-top:6px"><button type="button" class="linkish" data-open-guide>이럴 땐? 상황별 말</button></div>';
+    h+='<button type="button" class="aac-btn" data-open-show style="width:100%; margin-top:16px"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="3" width="10" height="10" rx="2" fill="#7cc3ef"/><rect x="15" y="3" width="10" height="10" rx="2" fill="#ffd54f"/><rect x="27" y="3" width="10" height="10" rx="2" fill="#c8553d"/><rect x="3" y="15" width="10" height="10" rx="2" fill="#6aa36f"/><rect x="15" y="15" width="10" height="10" rx="2" fill="#e8505b"/><rect x="27" y="15" width="10" height="10" rx="2" fill="#6f9fd8"/><rect x="3" y="27" width="10" height="10" rx="2" fill="#f3cfa6"/><rect x="15" y="27" width="10" height="10" rx="2" fill="#9a6a45"/><rect x="27" y="27" width="10" height="10" rx="2" fill="#7a5cc7"/></svg>보여 드리기 <span style="font-weight:600; font-size:15px">(그림·큰 글씨)</span></button><div class="center" style="margin-top:6px"><button type="button" class="linkish" data-open-guide>이럴 땐? 상황별 말</button></div>';
     m.innerHTML=h;
     m.querySelectorAll("[data-elder]").forEach(function(b){ b.addEventListener("click", function(){ openCard(b.getAttribute("data-elder")); }); });
     var at=$("add-tile"); if(at) at.addEventListener("click", function(){ openEdit(null); });
@@ -547,17 +639,17 @@ details{margin-top:10px; font-size:14px; color:var(--muted)}
       '<div class="facts">'+
         '<div class="fact say"><div class="k">잘 통하는 말</div><div class="v">'+(d.say?esc(d.say):'<span class="none">아직 없어요</span>')+'</div></div>'+
         (function(){ var tt=todayTopic(e.id); return tt?'<button type="button" class="today-topic" data-open-topic style="border:0; width:100%; text-align:left; font:inherit; color:inherit">'+pic(topicPic(tt))+'<div><div class="k">오늘 고른 이야기 주제</div><div class="v">'+esc(tt.n)+'</div></div></button>':''; })()+
+        (todayTopic(e.id)?'':'<button type="button" class="topic-btn" data-open-topic>'+pic("talk")+'<span>오늘 나눌 이야기 주제 뽑기 ›</span></button>')+
         (likes.length?'<div class="fact"><div class="k">좋아하시는 이야기</div><div class="chips">'+likes.slice(0,6).map(function(t){ return '<span class="chip">'+esc(t)+'</span>'; }).join("")+(likes.length>6?'<span class="chip" style="border-style:dashed">외 '+(likes.length-6)+'개</span>':'')+'</div></div>':'')+
         (care.length?'<div class="fact"><div class="k">조심할 점</div><div class="v">'+care.map(esc).join(" · ")+'</div></div>':'')+
         '<div class="fact"><div class="k">지난번</div>'+(last?'<div class="last">'+(last.mood?moodFace(last.mood):NOTE_SVG)+'<div><div>'+(last.note?esc(last.note):MOOD_LABEL[last.mood]||"")+'</div><div class="when">'+esc(shortDate(last.date))+(last.topics&&last.topics.length?' · '+esc(last.topics.join(", ")):'')+'</div></div></div>':'<div class="v none">첫 만남이에요</div>')+'</div>'+
       '</div>'+
-      (canWrite?'<button type="button" class="big-btn" id="rec-open">오늘 어땠나요?</button>':'')+
-      '<div class="two"><button type="button" class="sub-btn" data-open-show>보여 드리기</button><button type="button" class="sub-btn" data-open-topic>주제 뽑기</button></div>'+
-      '<div class="center"><button type="button" class="linkish" id="more-open">더 보기</button><button type="button" class="linkish" data-open-guide>이럴 땐?</button>'+(canWrite?'<button type="button" class="linkish" id="edit-open">카드 고치기</button>':'')+'</div>'+
+      '<div class="card-links"><button type="button" class="linkish" id="share-open">카드 공유</button><button type="button" class="linkish" id="more-open">더 보기</button><button type="button" class="linkish" data-open-guide>이럴 땐?</button>'+(canWrite?'<button type="button" class="linkish" id="edit-open">카드 고치기</button>':'')+'</div>'+
       '</section>';
-    var ro=$("rec-open"); if(ro) ro.addEventListener("click", openRec);
+    var bar=$("actbar"); bar.hidden=false; document.body.classList.add("has-bar"); $("bar-rec").hidden=!canWrite; bar.querySelector(".in").style.gridTemplateColumns = canWrite ? "" : "1fr";
     var eo=$("edit-open"); if(eo) eo.addEventListener("click", function(){ openEdit(e); });
     $("more-open").addEventListener("click", function(){ openMore(e); });
+    $("share-open").addEventListener("click", function(){ openShare(e); });
   }
   function go(step){ var n=elders.length; if(view!=="card" || !n) return; var ni=Math.max(0, Math.min(n-1, idx+step)); if(ni===idx) return; idx=ni; current=elders[idx].id; try{ history.replaceState(null,"","#e/"+encodeURIComponent(current)); }catch(e){} renderHome(); }
   $("prev").addEventListener("click", function(){ go(-1); });
@@ -582,14 +674,18 @@ details{margin-top:10px; font-size:14px; color:var(--muted)}
     if(ev.key!=="Escape") return;
     if(!$("show").hidden){ closeShow(); return; }
     if(!$("txv").hidden){ $("txv").hidden=true; return; }
-    ["rec","edit","guide","more","hist","tx","topic"].forEach(function(id){ if(!$(id).hidden) closeSheet(id); });
+    ["rec","edit","guide","more","hist","tx","topic","share"].forEach(function(id){ if(!$(id).hidden) closeSheet(id); });
   });
 
   /* ---------- 10초 기록 ---------- */
+  $("bar-rec").addEventListener("click", function(){ openRec(); });
   function openRec(){
     var e=elders[idx]; if(!e) return;
-    rec={mood:null, topics:[]};
+    rec={mood:null, topics:[], openedAt:Date.now()};
     $("rec-who").textContent=e.data.alias;
+    var lastR=(e.data.recent||[]).filter(function(r){ return r.mood || (r.topics&&r.topics.length); })[0];
+    var sb=$("rec-similar"); sb.hidden=!lastR; rec.last=lastR||null;
+    if(lastR) sb.innerHTML=(lastR.mood?moodFace(lastR.mood):NOTE_SVG)+'<span>지난번과 비슷해요 <span class="hint" style="display:inline; font-weight:400">('+esc(shortDate(lastR.date))+(lastR.mood?' · '+MOOD_LABEL[lastR.mood]:'')+(lastR.topics&&lastR.topics.length?' · '+esc(lastR.topics.slice(0,3).join(", ")):'')+')</span></span>';
     document.querySelectorAll(".mood").forEach(function(b){ b.setAttribute("aria-pressed","false"); });
     var tt=todayTopic(e.id);
     var tops=(tt?[tt.n]:[]).concat(e.data.likes||[]).concat(COMMON_TOPICS).filter(function(t,i,a){ return a.indexOf(t)===i; }).slice(0,10);
@@ -599,6 +695,14 @@ details{margin-top:10px; font-size:14px; color:var(--muted)}
     $("rec-expr").hidden=!show.log.length; $("rec-expr-list").innerHTML=show.log.map(function(x){ return '<span class="chip">'+esc(x)+'</span>'; }).join("");
     openSheet("rec");
   }
+  $("rec-similar").addEventListener("click", function(){
+    var l=rec.last; if(!l) return;
+    if(l.mood){ rec.mood=l.mood; document.querySelectorAll(".mood").forEach(function(x){ x.setAttribute("aria-pressed", String(x.getAttribute("data-mood")===l.mood)); }); }
+    (l.topics||[]).forEach(function(t){ if(rec.topics.indexOf(t)<0) rec.topics.push(t); if(!document.querySelector('#rec-topics [data-t="'+CSS.escape(t)+'"]')){ var b=document.createElement("button"); b.type="button"; b.className="chip"; b.setAttribute("data-t",t); b.textContent=t; $("rec-topics").insertBefore(b,$("rec-topics").firstChild); } });
+    document.querySelectorAll("#rec-topics [data-t]").forEach(function(x){ x.setAttribute("aria-pressed", String(rec.topics.indexOf(x.getAttribute("data-t"))>=0)); });
+    if(!$("rec-note").value) $("rec-note").placeholder="지난번과 비슷했어요 (더 적을 게 있으면 쓰세요)";
+    $("rec-msg").className="msg ok"; $("rec-msg").textContent="지난번 기록으로 채웠어요. 저장을 누르세요.";
+  });
   document.querySelectorAll(".mood").forEach(function(b){ b.addEventListener("click", function(){
     rec.mood=b.getAttribute("data-mood");
     document.querySelectorAll(".mood").forEach(function(x){ x.setAttribute("aria-pressed", String(x===b)); });
@@ -612,7 +716,7 @@ details{margin-top:10px; font-size:14px; color:var(--muted)}
     if(!rec.mood){ msg.className="msg err"; msg.textContent="어르신 기분을 하나 눌러 주세요."; return; }
     var btn=$("rec-save"); btn.disabled=true; msg.className="msg"; msg.textContent="저장 중…";
     var now=new Date().toISOString();
-    var note={date:today(), mood:rec.mood, topics:rec.topics.slice(0,10), note:$("rec-note").value.trim().slice(0,120), by:myId||"", createdAt:now};
+    var note={date:today(), mood:rec.mood, topics:rec.topics.slice(0,10), note:$("rec-note").value.trim().slice(0,120), by:myId||"", createdAt:now, secs:Math.min(3600, Math.round((Date.now()-(rec.openedAt||Date.now()))/1000))};
     if(show.log.length) note.expressions=show.log.slice(0,20);
     try{
       await retryOnce(function(){ return db.collection("elders/"+e.id+"/notes").doc().set(note); });
@@ -686,6 +790,31 @@ details{margin-top:10px; font-size:14px; color:var(--muted)}
     }catch(err){ msg.className="msg err"; msg.textContent=errText(err); }
     b.disabled=false;
   });
+
+  /* ---------- 카드 한 장 공유 ---------- */
+  var shareText="";
+  function openShare(e){
+    var d=e.data, last=(d.recent||[])[0], care=(d.care||[]).concat(d.careText?[d.careText]:[]);
+    var L=["[기억의 문 · 어르신 카드]", d.alias, ""];
+    L.push("잘 통하는 말: "+(d.say||"아직 없어요"));
+    if((d.likes||[]).length) L.push("좋아하시는 이야기: "+d.likes.join(", "));
+    if(care.length) L.push("조심할 점: "+care.join(" · "));
+    if(last) L.push("지난번("+shortDate(last.date)+"): "+[last.mood?MOOD_LABEL[last.mood]:"", last.note||"", (last.topics||[]).length?"이야기: "+last.topics.join(", "):""].filter(Boolean).join(" · "));
+    var tt=todayTopic(e.id); if(tt) L.push("오늘 고른 주제: "+tt.n);
+    L.push(""); L.push("※ 별칭만 사용 · 공식 돌봄 기록 아님");
+    shareText=L.join("\n");
+    $("sh-text").textContent=shareText; $("sh-msg").textContent="";
+    $("sh-send").hidden=!navigator.share;
+    openSheet("share");
+  }
+  $("sh-close").addEventListener("click", function(){ closeSheet("share"); });
+  $("share").addEventListener("click", function(ev){ if(ev.target.id==="share") closeSheet("share"); });
+  $("sh-copy").addEventListener("click", function(){
+    var m=$("sh-msg");
+    function fallback(){ var ta=document.createElement("textarea"); ta.value=shareText; document.body.appendChild(ta); ta.select(); var ok=false; try{ ok=document.execCommand("copy"); }catch(x){} ta.remove(); m.className=ok?"msg ok":"msg err"; m.textContent=ok?"복사했어요. 카톡에 붙여 넣으세요.":"복사하지 못했어요. 글을 길게 눌러 복사해 주세요."; }
+    if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(shareText).then(function(){ m.className="msg ok"; m.textContent="복사했어요. 카톡에 붙여 넣으세요."; }, fallback); else fallback();
+  });
+  $("sh-send").addEventListener("click", function(){ if(navigator.share) navigator.share({text:shareText}).catch(function(){}); });
 
   /* ---------- 주제 뽑기 ---------- */
   var GROUP_PIC={"젊은 시절":"photo","고향과 동네":"home","음식과 계절":"rice","사람":"family","노래와 놀이":"music","손에 익은 일":"work","마음과 삶":"heart"};
@@ -767,16 +896,49 @@ details{margin-top:10px; font-size:14px; color:var(--muted)}
   $("guide-chips").addEventListener("click", function(ev){ var b=ev.target.closest("[data-sit]"); if(!b) return; curSit=b.getAttribute("data-sit"); renderGuide(); });
   $("guide-close").addEventListener("click", function(){ closeSheet("guide"); });
 
+  /* ---------- 센터 사진 · 소리로 읽기 · 어르신별 그림판 ---------- */
+  var PHOTOS={};
+  function loadPhotos(){ if(!db) return; db.doc("settings/photos").get().then(function(sn){ PHOTOS=(sn.exists&&sn.data())||{}; if(!$("show").hidden) renderShow(); }, function(){}); }
+  function aacPic(k){ var u=PHOTOS[k]; if(typeof u==="string" && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(u)) return '<img class="ph" src="'+u+'" alt="">'; return pic(k); }
+  function resizePhoto(file){ return new Promise(function(res,rej){ var fr=new FileReader(); fr.onerror=rej; fr.onload=function(){ var im=new Image(); im.onerror=rej; im.onload=function(){ var S=360, w=im.width, h=im.height, side=Math.min(w,h), c=document.createElement("canvas"); c.width=S; c.height=S; c.getContext("2d").drawImage(im,(w-side)/2,(h-side)/2,side,side,0,0,S,S); res(c.toDataURL("image/jpeg",0.8)); }; im.src=fr.result; }; fr.readAsDataURL(file); }); }
+  var canSay = !!(window.speechSynthesis && window.SpeechSynthesisUtterance);
+  var sayOn=true; try{ sayOn=localStorage.getItem("md-say")!=="0"; }catch(e){}
+  function say(t){ if(!canSay || !sayOn || !t) return; try{ window.speechSynthesis.cancel(); var u=new SpeechSynthesisUtterance(String(t).replace(/○○/g,"").replace(/\n/g," ")); u.lang="ko-KR"; u.rate=0.9; var v=(window.speechSynthesis.getVoices()||[]).filter(function(x){ return /^ko/i.test(x.lang); })[0]; if(v) u.voice=v; window.speechSynthesis.speak(u); }catch(e){} }
+  function boardElder(){ return (show.forElder && elders.filter(function(x){ return x.id===show.forElder; })[0]) || null; }
+  function boardItems(){
+    var e=boardElder(), arr=null;
+    if(e && e.data.board && Array.isArray(e.data.board.items)) arr=e.data.board.items;
+    else { try{ arr=JSON.parse(localStorage.getItem("md-board")||"null"); }catch(x){} }
+    if(!Array.isArray(arr) || !arr.length) arr=BOARD.map(function(b){ return b[0]; });
+    return arr.filter(function(k){ return BOARD.some(function(b){ return b[0]===k; }); });
+  }
+  function saveBoard(items){
+    var e=boardElder();
+    if(e && db){ db.doc("elders/"+e.id).update({board:{items:items}}).catch(function(err){ toast(errText(err)); }); e.data.board={items:items}; }
+    else { try{ localStorage.setItem("md-board", JSON.stringify(items)); }catch(x){} }
+  }
+  function boardSetHtml(){
+    var items=boardItems(), e=boardElder(), n=items.length;
+    return '<details class="tip bset-wrap"'+(show.bsetOpen?' open':'')+'><summary>그림판 칸 고르기 · 사진으로 바꾸기</summary><div class="bset">'+
+      '<div class="who2">'+(e?esc(e.data.alias)+' 어르신 그림판으로 저장돼요.':'이 기기의 기본 그림판으로 저장돼요.')+'</div>'+
+      '<div class="sizes" role="group" aria-label="칸 수"><span>칸 수:</span>'+[4,6,9,12].map(function(c){ return '<button type="button" data-bsize="'+c+'" aria-pressed="'+(n===c)+'">'+c+'칸</button>'; }).join("")+'<span class="who2">지금 '+n+'칸</span></div>'+
+      '<div class="items" role="group" aria-label="보여 드릴 그림">'+BOARD.map(function(b){ return '<button type="button" data-bitem="'+b[0]+'" aria-pressed="'+(items.indexOf(b[0])>=0)+'">'+esc(b[1])+'</button>'; }).join("")+'</div>'+
+      '<div class="phrow"><select id="ph-key" aria-label="사진으로 바꿀 그림">'+BOARD.map(function(b){ return '<option value="'+b[0]+'">'+esc(b[1])+(PHOTOS[b[0]]?' (사진)':'')+'</option>'; }).join("")+'</select>'+
+      '<button type="button" id="ph-pick">사진 찍기·고르기</button><button type="button" id="ph-reset">원래 그림으로</button><input type="file" id="ph-file" accept="image/*" capture="environment" hidden></div>'+
+      '<div class="who2">사진은 이 기기에만 저장되고, 백업 파일에 함께 들어가요. 어르신 얼굴이 나온 사진은 쓰지 마세요.</div>'+
+      '</div></details>';
+  }
+
   /* ---------- 보여 드리기 (AAC) ---------- */
   var show={mode:"yn", pick:null, text:QUICK[0][0], icon:"hello", iconAuto:true, a:"밥", b:"죽", ia:"", ib:"", q:"", unsure:false, dark:false, editHidden:false, log:[]};
-  function openShow(){ lastFocus=document.activeElement; show.pick=null; $("show").hidden=false; document.body.style.overflow="hidden"; renderShow(); $("show-close").focus(); }
-  function closeShow(){ if(dict && dictTarget==="__cap" && dict.active()) dict.stop(); $("show").hidden=true; document.body.style.overflow=""; if(lastFocus && lastFocus.focus && document.contains(lastFocus)) lastFocus.focus(); }
+  function openShow(){ lastFocus=document.activeElement; show.pick=null; show.forElder = (view==="card" && elders[idx]) ? elders[idx].id : null; $("show-say").hidden=!canSay; $("show-say").setAttribute("aria-pressed", String(sayOn)); $("show").hidden=false; document.body.style.overflow="hidden"; renderShow(); $("show-close").focus(); }
+  function closeShow(){ if(canSay) try{ window.speechSynthesis.cancel(); }catch(e){} if(dict && dictTarget==="__cap" && dict.active()) dict.stop(); $("show").hidden=true; document.body.style.overflow=""; if(lastFocus && lastFocus.focus && document.contains(lastFocus)) lastFocus.focus(); }
   function pickBtn(k,label,art){ return '<button type="button" class="pick" data-pick="'+k+'" aria-pressed="'+(show.pick===k)+'">'+art+'<span>'+esc(label)+'</span></button>'; }
   function choicePic(w){ var k=w==="a"?show.ia:show.ib; return k===""?autoPic(w==="a"?show.a:show.b):(k==="none"?"":k); }
   function qLine(){ return show.q?'<div class="q-line">'+esc(show.q)+'</div>':''; }
   function qInput(ph){ return '<input type="text" id="show-q" placeholder="질문도 글로 띄우기 (예: '+esc(ph)+')" value="'+esc(show.q)+'">'; }
   function picSelect(id,val){ return '<select id="'+id+'" aria-label="그림 고르기"><option value=""'+(val===""?' selected':'')+'>그림: 글에 맞춰 자동</option><option value="none"'+(val==="none"?' selected':'')+'>그림 없음</option>'+PIC_PICK.map(function(k){ return '<option value="'+k+'"'+(val===k?' selected':'')+'>그림: '+esc(PIC_NAME[k])+'</option>'; }).join("")+'</select>'; }
-  function textStage(){ return '<div class="pic-text">'+(show.icon?pic(show.icon):'')+'<div class="bigtext" aria-live="polite">'+esc(show.text)+'</div></div>'; }
+  function textStage(){ return '<div class="pic-text">'+(show.icon?aacPic(show.icon):'')+'<div class="bigtext" aria-live="polite">'+esc(show.text)+'</div></div>'; }
   function refreshText(){ if(show.mode!=="text") return; $("show-stage").innerHTML=textStage(); document.querySelectorAll("#show [data-pic]").forEach(function(b){ b.setAttribute("aria-pressed", String((b.getAttribute("data-pic")||"")===(show.icon||""))); }); }
   function logRow(){ return '<div class="row" style="margin-top:2px"><button type="button" class="tool" data-show-log>고르신 것 기억해 두기</button><span class="msg2" id="show-log-msg">'+(show.log.length?'기억해 둔 것 '+show.log.length+'개 · "오늘 어땠나요?"에서 함께 저장돼요':'')+'</span></div>'; }
   function renderShow(){
@@ -785,28 +947,29 @@ details{margin-top:10px; font-size:14px; color:var(--muted)}
     var st=$("show-stage"), ed=$("show-edit");
     if(show.mode==="text"){
       st.innerHTML=textStage();
-      ed.innerHTML='<div class="quick">'+QUICK.map(function(q,i){ return '<button type="button" data-q="'+i+'">'+pic(q[1])+esc(q[0].replace("\n"," "))+'</button>'; }).join("")+'</div>'+
+      ed.innerHTML='<div class="quick">'+QUICK.map(function(q,i){ return '<button type="button" data-q="'+i+'">'+aacPic(q[1])+esc(q[0].replace("\n"," "))+'</button>'; }).join("")+'</div>'+
         '<textarea id="show-text" rows="2" aria-label="보여 드릴 글">'+esc(show.text)+'</textarea>'+
         (dict?'<div class="row" style="margin-top:0"><button type="button" class="tool" id="show-cap" aria-pressed="'+(dictTarget==="__cap")+'">'+(dictTarget==="__cap"?"자막 멈추기":"말하면 자막으로")+'</button><span class="hint2">제가 하는 말이 바로 큰 글씨로 떠요.</span></div>':'')+
         '<div class="picpick" role="group" aria-label="함께 보여 드릴 그림"><button type="button" class="none-btn" data-pic="" aria-pressed="'+(!show.icon)+'">그림 없음</button>'+PIC_PICK.map(function(k){ return '<button type="button" data-pic="'+k+'" aria-pressed="'+(show.icon===k)+'" aria-label="'+esc(PIC_NAME[k])+'" title="'+esc(PIC_NAME[k])+'">'+pic(k)+'</button>'; }).join("")+'</div>';
     } else if(show.mode==="choice"){
-      st.innerHTML=qLine()+'<div class="picks">'+pickBtn("a",show.a,pic(choicePic("a")))+pickBtn("b",show.b,pic(choicePic("b")))+'</div>';
+      st.innerHTML=qLine()+'<div class="picks">'+pickBtn("a",show.a,aacPic(choicePic("a")))+pickBtn("b",show.b,aacPic(choicePic("b")))+'</div>';
       ed.innerHTML='<div class="quick">'+CHOICE_PRESETS.map(function(c,i){ return '<button type="button" data-c="'+i+'">'+pic(autoPic(c[0]))+esc(c[0]+" / "+c[1])+'</button>'; }).join("")+'</div>'+
         '<div class="two"><input type="text" id="show-a" aria-label="첫 번째" value="'+esc(show.a)+'"><input type="text" id="show-b" aria-label="두 번째" value="'+esc(show.b)+'"></div>'+
         '<div class="two">'+picSelect("show-ia",show.ia)+picSelect("show-ib",show.ib)+'</div>'+qInput("무엇을 드실래요?")+logRow();
     } else if(show.mode==="yn"){
       st.innerHTML=qLine()+'<div class="picks'+(show.unsure?' three':'')+'">'+pickBtn("yes","예",pic("yes"))+pickBtn("no","아니오",pic("no"))+(show.unsure?pickBtn("unsure","모르겠어요",pic("unsure")):'')+'</div>';
-      ed.innerHTML='<p class="hint2">질문은 말로 천천히 하고, O나 X를 손으로 가리키시게 해요. 고개 끄덕임과 표정도 함께 살펴요.</p>'+qInput("물 드릴까요?")+
+      ed.innerHTML='<details class="tip"><summary>사용 팁</summary>질문은 말로 천천히 하고, O나 X를 손으로 가리키시게 해요. 고개 끄덕임과 표정도 함께 살펴요.</details>'+qInput("물 드릴까요?")+
         '<label class="ck"><input type="checkbox" id="show-unsure"'+(show.unsure?' checked':'')+'> "모르겠어요(?)" 칸도 보이기</label>'+logRow();
     } else if(show.mode==="mood"){
       st.innerHTML=qLine()+'<div class="picks three">'+pickBtn("good","좋아요",moodFace("good"))+pickBtn("mid","그저 그래요",moodFace("mid"))+pickBtn("hard","안 좋아요",moodFace("hard"))+'</div>';
-      ed.innerHTML='<p class="hint2">"오늘 기분 어떠세요?"라고 여쭙고 얼굴 그림을 가리키시게 해요.</p>'+logRow();
+      ed.innerHTML='<details class="tip"><summary>사용 팁</summary>"오늘 기분 어떠세요?"라고 여쭙고 얼굴 그림을 가리키시게 해요.</details>'+logRow();
     } else {
-      st.innerHTML='<div class="board">'+BOARD.map(function(b,i){ return pickBtn("b"+i, b[1], pic(b[0])); }).join("")+'</div>';
-      ed.innerHTML='<p class="hint2">말이나 글이 어려운 어르신이 그림을 가리켜 뜻을 전하시게 해요. 가리키시면 "물 드시고 싶으세요?"처럼 말로 한 번 더 확인해요. 처음엔 자주 쓰는 몇 개만 손으로 가리키며 이름을 알려 드리세요.</p>'+logRow();
+      var bi=boardItems();
+      st.innerHTML='<div class="board n'+(bi.length<=4?4:bi.length<=6?6:bi.length<=9?9:12)+'">'+BOARD.map(function(b,i){ return bi.indexOf(b[0])<0 ? '' : pickBtn("b"+i, b[1], aacPic(b[0])); }).join("")+'</div>';
+      ed.innerHTML=boardSetHtml()+'<details class="tip"><summary>사용 팁</summary>말이나 글이 어려운 어르신이 그림을 가리켜 뜻을 전하시게 해요. 가리키시면 "물 드시고 싶으세요?"처럼 말로 한 번 더 확인해요. 처음엔 자주 쓰는 몇 개만 손으로 가리키며 이름을 알려 드리세요.</details>'+logRow();
     }
     ed.hidden=show.editHidden;
-    $("show-hide").textContent = show.editHidden ? "입력창 보이기" : "입력창 숨기기";
+    $("show-hide").textContent = show.editHidden ? "입력 보이기" : "입력 숨기기"; $("show-hide").setAttribute("aria-pressed", String(show.editHidden));
   }
   function pickLabel(){
     var k=show.pick; if(!k) return "";
@@ -819,7 +982,11 @@ details{margin-top:10px; font-size:14px; color:var(--muted)}
   $("show").addEventListener("click", function(ev){
     var t=ev.target;
     var m=t.closest("[data-smode]"); if(m){ show.mode=m.getAttribute("data-smode"); show.pick=null; renderShow(); return; }
-    var q=t.closest("[data-q]"); if(q){ var qq=QUICK[+q.getAttribute("data-q")]; show.text=qq[0]; show.icon=qq[1]; show.iconAuto=true; renderShow(); return; }
+    var q=t.closest("[data-q]"); if(q){ var qq=QUICK[+q.getAttribute("data-q")]; show.text=qq[0]; show.icon=qq[1]; show.iconAuto=true; renderShow(); say(show.text); return; }
+    var bs=t.closest("[data-bsize]"); if(bs){ var c=+bs.getAttribute("data-bsize"), cur=boardItems(); var order=cur.concat(BOARD.map(function(b){ return b[0]; }).filter(function(k){ return cur.indexOf(k)<0; })); saveBoard(order.slice(0,c)); show.bsetOpen=true; renderShow(); return; }
+    var bit=t.closest("[data-bitem]"); if(bit){ var k2=bit.getAttribute("data-bitem"), cur2=boardItems(), ix=cur2.indexOf(k2); if(ix>=0){ if(cur2.length<=2){ toast("2칸보다 적게는 줄일 수 없어요."); return; } cur2.splice(ix,1); } else cur2.push(k2); cur2=BOARD.map(function(b){ return b[0]; }).filter(function(k){ return cur2.indexOf(k)>=0; }); saveBoard(cur2); show.bsetOpen=true; renderShow(); return; }
+    if(t.closest("#ph-pick")){ $("ph-file").value=""; $("ph-file").click(); return; }
+    if(t.closest("#ph-reset")){ var key=$("ph-key").value; if(PHOTOS[key]){ delete PHOTOS[key]; db && db.doc("settings/photos").set(PHOTOS).catch(function(err){ toast(errText(err)); }); } show.bsetOpen=true; renderShow(); return; }
     var pc=t.closest("[data-pic]"); if(pc){ show.icon=pc.getAttribute("data-pic"); show.iconAuto=false; refreshText(); return; }
     var c=t.closest("[data-c]"); if(c){ var pr=CHOICE_PRESETS[+c.getAttribute("data-c")]; show.a=pr[0]; show.b=pr[1]; show.ia=""; show.ib=""; show.pick=null; renderShow(); return; }
     if(t.closest("[data-show-log]")){
@@ -836,7 +1003,8 @@ details{margin-top:10px; font-size:14px; color:var(--muted)}
       dict.start().catch(function(){ dictTarget=null; renderShow(); });
       return;
     }
-    var p=t.closest("[data-pick]"); if(p){ var k=p.getAttribute("data-pick"); show.pick = show.pick===k?null:k; document.querySelectorAll("#show [data-pick]").forEach(function(b){ b.setAttribute("aria-pressed", String(b.getAttribute("data-pick")===show.pick)); }); }
+    if(t.closest("#show-stage .pic-text")){ say(show.text); return; }
+    var p=t.closest("[data-pick]"); if(p){ var k=p.getAttribute("data-pick"); if(show.pick!==k){ var sp0=p.querySelector("span"); say(sp0?sp0.textContent:""); } show.pick = show.pick===k?null:k; document.querySelectorAll("#show [data-pick]").forEach(function(b){ b.setAttribute("aria-pressed", String(b.getAttribute("data-pick")===show.pick)); }); }
   });
   $("show").addEventListener("input", function(ev){
     var id=ev.target.id;
@@ -846,9 +1014,16 @@ details{margin-top:10px; font-size:14px; color:var(--muted)}
   });
   $("show").addEventListener("change", function(ev){
     var id=ev.target.id;
+    if(id==="ph-file"){
+      var f=ev.target.files[0], key=$("ph-key").value; if(!f || !db) return;
+      resizePhoto(f).then(function(url){ PHOTOS[key]=url; return db.doc("settings/photos").set(PHOTOS); }).then(function(){ show.bsetOpen=true; renderShow(); toast("사진으로 바꿨어요."); }, function(err){ delete PHOTOS[key]; toast(err&&err.code?errText(err):"사진을 읽지 못했어요."); });
+      return;
+    }
     if(id==="show-ia"||id==="show-ib"){ show[id==="show-ia"?"ia":"ib"]=ev.target.value; renderShow(); }
     if(id==="show-unsure"){ show.unsure=ev.target.checked; if(show.pick==="unsure") show.pick=null; renderShow(); }
   });
+  $("show-say").addEventListener("click", function(){ sayOn=!sayOn; try{ localStorage.setItem("md-say", sayOn?"1":"0"); }catch(e){} $("show-say").setAttribute("aria-pressed", String(sayOn)); if(sayOn) say("소리를 켰어요"); else if(canSay) window.speechSynthesis.cancel(); });
+  $("show").addEventListener("toggle", function(ev){ if(ev.target.classList && ev.target.classList.contains("bset-wrap")) show.bsetOpen=ev.target.open; }, true);
   $("show-dark").addEventListener("click", function(){ show.dark=!show.dark; renderShow(); });
   $("show-hide").addEventListener("click", function(){ show.editHidden=!show.editHidden; renderShow(); });
   $("show-close").addEventListener("click", closeShow);
@@ -895,6 +1070,17 @@ details{margin-top:10px; font-size:14px; color:var(--muted)}
       if(!list.length){ $("hist-body").innerHTML='<p class="none">아직 기록이 없어요.</p>'; return; }
       var moods=list.filter(function(x){ return x.data.mood; }).slice(0,10).reverse();
       var h='';
+      var quick=list.filter(function(x){ return !x.data.kind && typeof x.data.secs==="number"; });
+      var avgSecs=quick.length?Math.round(quick.reduce(function(a,x){ return a+x.data.secs; },0)/quick.length):null;
+      var visits=list.filter(function(x){ return !x.data.kind; });
+      var avgTopics=visits.length?(visits.reduce(function(a,x){ return a+(x.data.topics||[]).length; },0)/visits.length):0;
+      var exprs=list.reduce(function(a,x){ return a+((x.data.expressions||[]).length); },0);
+      var good=list.filter(function(x){ return x.data.mood==="good"; }).length, moodN=list.filter(function(x){ return x.data.mood; }).length;
+      h+='<div class="lbl" style="margin-top:6px">한눈에 보기 <span class="hint" style="display:inline">(최근 '+list.length+'번 기록)</span></div><div class="stats">'+
+        '<div class="stat"><b>'+(avgSecs==null?'–':avgSecs+'초')+'</b><span>기록 한 번에 걸린 시간(평균)</span></div>'+
+        '<div class="stat"><b>'+(Math.round(avgTopics*10)/10)+'개</b><span>방문당 나눈 이야기 주제</span></div>'+
+        '<div class="stat"><b>'+exprs+'번</b><span>어르신이 직접 고르신 표현</span></div>'+
+        '<div class="stat"><b>'+(moodN?Math.round(good/moodN*100)+'%':'–')+'</b><span>"좋았어요" 기록 비율</span></div></div>';
       if(moods.length) h+='<div class="lbl" style="margin-top:6px">기분 흐름 <span class="hint" style="display:inline">(왼쪽이 오래된 날)</span></div><div class="flow">'+moods.map(function(x){ return '<div class="f">'+moodFace(x.data.mood)+'<span>'+esc(shortDate(x.data.date))+'</span></div>'; }).join("")+'</div>';
       var counts={}; list.forEach(function(x){ (x.data.topics||[]).forEach(function(t){ counts[t]=(counts[t]||0)+1; }); });
       var tops=Object.keys(counts).sort(function(a,b){ return counts[b]-counts[a]; }).slice(0,6);
@@ -1063,7 +1249,7 @@ details{margin-top:10px; font-size:14px; color:var(--muted)}
         onSnapshot:function(next){ var f=function(){ next({docs:docs(), metadata:{fromCache:false}}); }; listeners.push(f); setTimeout(f,0); return function(){ listeners=listeners.filter(function(x){ return x!==f; }); }; },
         doc:function(id){ return docRef(cpath+"/"+(id||uid())); } }; }
     window.addEventListener("storage", function(ev){ if(ev.key===LS_KEY){ try{ store=JSON.parse(ev.newValue||"{}")||{}; }catch(e){} notify(); } });
-    return { doc:docRef, collection:coll, _dump:function(){ return clone(store); }, _load:function(obj, mode){ var next = mode==="replace" ? {} : clone(store); Object.keys(obj).forEach(function(k){ if(/^elders\//.test(k)) next[k]=obj[k]; }); var old=store; store=next; try{ persist(); }catch(e){ store=old; throw e; } notify(); } };
+    return { doc:docRef, collection:coll, _dump:function(){ return clone(store); }, _load:function(obj, mode){ var next = mode==="replace" ? {} : clone(store); Object.keys(obj).forEach(function(k){ if(/^(elders|settings)\//.test(k)) next[k]=obj[k]; }); var old=store; store=next; try{ persist(); }catch(e){ store=old; throw e; } notify(); } };
   }
   function storageOk(){ try{ var k="__md_t"; localStorage.setItem(k,"1"); localStorage.removeItem(k); return true; }catch(e){ return false; } }
 
@@ -1119,12 +1305,21 @@ details{margin-top:10px; font-size:14px; color:var(--muted)}
     rd.readAsText(f);
   });
 
+  /* ---------- 홈 화면 앱 · 인터넷 없이 열기 (GitHub 등 https 주소에서만) ---------- */
+  (function(){
+    var top=false; try{ top = window.top===window; }catch(e){}
+    if((location.protocol!=="https:" && location.hostname!=="localhost") || !top || /claude\.ai|claudeusercontent|anthropic/.test(location.hostname)) return;
+    var l=document.createElement("link"); l.rel="manifest"; l.href="manifest.json"; document.head.appendChild(l);
+    var a=document.createElement("link"); a.rel="apple-touch-icon"; a.href="icon-192.png"; document.head.appendChild(a);
+    if("serviceWorker" in navigator) window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); });
+  })();
+
   /* ---------- 시작 ---------- */
   function start(){
     var sp=makeSpeech(); if(sp) setupDict(sp);
     sampleFn=null; myId="local"; user=null;
     if(!storageOk()){ $("store-banner").hidden=false; $("backup-row").hidden=true; setStatus("warn","저장 안 됨"); ready=true; renderHome(); return; }
-    db=makeLocalDb();
+    db=makeLocalDb(); loadPhotos();
     var promised=false; try{ promised=localStorage.getItem("lite-promise")==="1"; }catch(e){}
     canWrite=promised;
     if(!promised){ $("promise").hidden=false; $("pr-ok").focus(); }
